@@ -1,22 +1,25 @@
 {
-    // Keep git worktrees out of Pylance, the file watcher and search.
-    // ~/wt is where agents put worktrees; .claude/worktrees and .worktrees are
-    // where Claude Code and older sessions put them inside a repo.
+    // Keep worktrees and bulk data out of Pylance, the file watcher and search.
+    // ~/wt holds git worktrees; ~/unindexed holds eval runs, datasets and other
+    // generated bulk; .claude/worktrees and .worktrees are where Claude Code
+    // and older sessions put worktrees inside a repo.
     "python.analysis.exclude": [
         "wt", "**/wt",
         "**/.claude/worktrees", "**/.worktrees",
-        // Home-folder bulk: agent-eval run copies (~54k .py files), pipx/uv/app
-        // installs in .local (~24k), and other tool dirs.
-        "agent-eval", ".local", ".ansible", ".vscode-server", ".claude", ".pi", ".agents",
+        "unindexed",
+        // Tool installs in the home folder: pipx/uv/app installs in .local, and others.
+        ".local", ".ansible", ".vscode-server", ".claude", ".pi", ".agents",
         "**/node_modules", "**/.venv", "**/venv", "**/__pycache__", "**/.cache"
     ],
     "files.watcherExclude": {
         "**/wt/**": true,
+        "**/unindexed/**": true,
         "**/.claude/worktrees/**": true,
         "**/.worktrees/**": true
     },
     "search.exclude": {
         "**/wt": true,
+        "**/unindexed": true,
         "**/.claude/worktrees": true,
         "**/.worktrees": true
     }
