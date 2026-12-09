@@ -1,0 +1,20 @@
+{
+    // Keep git worktrees out of Pylance, the file watcher and search.
+    // ~/wt is where agents put worktrees; .claude/worktrees and .worktrees are
+    // where Claude Code and older sessions put them inside a repo.
+    "python.analysis.exclude": [
+        "wt", "**/wt",
+        "**/.claude/worktrees", "**/.worktrees",
+        "**/node_modules", "**/.venv", "**/venv", "**/__pycache__", "**/.cache"
+    ],
+    "files.watcherExclude": {
+        "**/wt/**": true,
+        "**/.claude/worktrees/**": true,
+        "**/.worktrees/**": true
+    },
+    "search.exclude": {
+        "**/wt": true,
+        "**/.claude/worktrees": true,
+        "**/.worktrees": true
+    }
+}
