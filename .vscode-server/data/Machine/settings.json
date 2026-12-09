@@ -5,6 +5,9 @@
     "python.analysis.exclude": [
         "wt", "**/wt",
         "**/.claude/worktrees", "**/.worktrees",
+        // Home-folder bulk: agent-eval run copies (~54k .py files), pipx/uv/app
+        // installs in .local (~24k), and other tool dirs.
+        "agent-eval", ".local", ".ansible", ".vscode-server", ".claude", ".pi", ".agents",
         "**/node_modules", "**/.venv", "**/venv", "**/__pycache__", "**/.cache"
     ],
     "files.watcherExclude": {
